@@ -1,0 +1,14 @@
+{
+  "name": "seton",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Seton - ghi chú dán gọn nhẹ cho Windows",
+  "scripts": {
+    "test": "node --test tests/logic.test.mjs",
+    "dev": "tauri dev",
+    "build": "tauri build --no-bundle"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

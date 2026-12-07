@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="logo.png" />
+<title>Seton</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<input id="file" type="file" accept="image/png,image/jpeg,image/bmp,image/gif" hidden />
+<div id="toast" hidden></div>
+<div id="frame">
+  <div id="note">
+    <img id="wm" src="logo.png" alt="" draggable="false" />
+    <div id="head"><span id="mode"></span></div>
+    <div id="content"></div>
+  </div>
+  <img id="logo" src="logo.png" alt="Kéo ghi chú" title="Kéo để di chuyển cửa sổ" draggable="false" />
+</div>
+<button id="restore" hidden>Hiện lại cửa sổ ghi chú</button>
+<div id="layer"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+name: Build and release
+
+# Every push to main builds seton.exe; if the version in package.json has no release yet, it publishes one.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            src-tauri/target
+          key: cargo-${{ hashFiles('src-tauri/Cargo.toml') }}
+      - run: npm install
+      - run: npm test
+      - run: npm run build
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(node -p "require('./package.json').version")
+          cp src-tauri/target/release/seton.exe "Seton-$v.exe"
+          if gh release view "v$v" >/dev/null 2>&1; then
+            echo "Release v$v already exists, skipping"
+          else
+            gh release create "v$v" "Seton-$v.exe" --target "$GITHUB_SHA" --title "Seton $v" --generate-notes
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Seton-exe
+          path: src-tauri/target/release/seton.exe
