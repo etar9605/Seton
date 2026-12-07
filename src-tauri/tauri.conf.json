@@ -20,8 +20,7 @@
         "shadow": false,
         "resizable": false,
         "skipTaskbar": true,
-        "maximizable": false,
-        "fullscreenable": false
+        "maximizable": false
       }
     ]
   },
