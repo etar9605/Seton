@@ -43,3 +43,4 @@ jobs:
         with:
           name: Seton-exe
           path: src-tauri/target/release/seton.exe
+          retention-days: 3
